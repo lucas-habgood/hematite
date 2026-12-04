@@ -16,12 +16,12 @@ fn eval_deriv<F: Float>(
     timestep: f32, anisotropy_strength: f32, alpha: f32,
     applied_field_x: f32, applied_field_y: f32, applied_field_z: f32,
     site_magnetic_moment: f32,
-    osc_multiplier: f32, osc_sigma: f32,
+    osc_multiplier: f32, antenna_size: f32,
     osc_field_x: f32, osc_field_y: f32, osc_field_z: f32,
     antenna_x: f32, antenna_y: f32,
     global_rng_state: u32, temperature_factor: f32,
-    sot_b_dl: f32, sot_b_fl: f32,
-    sot_sigma_x: f32, sot_sigma_y: f32, sot_sigma_z: f32,
+    st_b_dl: f32, st_b_fl: f32,
+    st_sigma_x: f32, st_sigma_y: f32, st_sigma_z: f32,
 ) -> (usize, Vec3<F>) {
     let (layer, uc_x, uc_y, site) = pos_from_index(i, x_cells, y_cells);
 
@@ -35,15 +35,15 @@ fn eval_deriv<F: Float>(
         y: F::cast_from(osc_field_y),
         z: F::cast_from(osc_field_z),
     };
-    let sot_sigma = Vec3::<F> {
-        x: F::cast_from(sot_sigma_x),
-        y: F::cast_from(sot_sigma_y),
-        z: F::cast_from(sot_sigma_z),
+    let st_sigma = Vec3::<F> {
+        x: F::cast_from(st_sigma_x),
+        y: F::cast_from(st_sigma_y),
+        z: F::cast_from(st_sigma_z),
     };
 
     let b_ext = get_external_field(
         uc_x, uc_y, x_cells, y_cells,
-        osc_multiplier, osc_sigma,
+        osc_multiplier, antenna_size,
         antenna_x, antenna_y,
         &oscillation_vector, &b_applied,
     );
@@ -61,7 +61,7 @@ fn eval_deriv<F: Float>(
         num_interactions,
         site_magnetic_moment,
         &vec3_add(&b_therm, &b_ext),
-        sot_b_dl, sot_b_fl, &sot_sigma,
+        st_b_dl, st_b_fl, &st_sigma,
     );
 
     let spindex = get_array_index(layer, uc_x, uc_y, site, x_cells, y_cells);
@@ -88,12 +88,12 @@ pub fn rk4_stage<F: Float>(
     timestep: f32, anisotropy_strength: f32, alpha: f32,
     applied_field_x: f32, applied_field_y: f32, applied_field_z: f32,
     site_magnetic_moment: f32,
-    osc_multiplier: f32, osc_sigma: f32,
+    osc_multiplier: f32, antenna_size: f32,
     osc_field_x: f32, osc_field_y: f32, osc_field_z: f32,
     antenna_x: f32, antenna_y: f32,
     global_rng_state: u32, temperature_factor: f32,
-    sot_b_dl: f32, sot_b_fl: f32,
-    sot_sigma_x: f32, sot_sigma_y: f32, sot_sigma_z: f32,
+    st_b_dl: f32, st_b_fl: f32,
+    st_sigma_x: f32, st_sigma_y: f32, st_sigma_z: f32,
     #[comptime] stage: u32,
 ) {
     let i = ABSOLUTE_POS_Y * dispatch_width + ABSOLUTE_POS_X;
@@ -106,12 +106,12 @@ pub fn rk4_stage<F: Float>(
                 layers, x_cells, y_cells, num_interactions,
                 timestep, anisotropy_strength, alpha,
                 applied_field_x, applied_field_y, applied_field_z,
-                site_magnetic_moment, osc_multiplier, osc_sigma,
+                site_magnetic_moment, osc_multiplier, antenna_size,
                 osc_field_x, osc_field_y, osc_field_z,
                 antenna_x, antenna_y,
                 global_rng_state, temperature_factor,
-                sot_b_dl, sot_b_fl,
-                sot_sigma_x, sot_sigma_y, sot_sigma_z,
+                st_b_dl, st_b_fl,
+                st_sigma_x, st_sigma_y, st_sigma_z,
             )
         } else {
             eval_deriv::<F>(
@@ -119,12 +119,12 @@ pub fn rk4_stage<F: Float>(
                 layers, x_cells, y_cells, num_interactions,
                 timestep, anisotropy_strength, alpha,
                 applied_field_x, applied_field_y, applied_field_z,
-                site_magnetic_moment, osc_multiplier, osc_sigma,
+                site_magnetic_moment, osc_multiplier, antenna_size,
                 osc_field_x, osc_field_y, osc_field_z,
                 antenna_x, antenna_y,
                 global_rng_state, temperature_factor,
-                sot_b_dl, sot_b_fl,
-                sot_sigma_x, sot_sigma_y, sot_sigma_z,
+                st_b_dl, st_b_fl,
+                st_sigma_x, st_sigma_y, st_sigma_z,
             )
         };
 

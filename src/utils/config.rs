@@ -24,16 +24,16 @@ pub struct Config {
     pub num_arrows: u32,
     pub osc_freq: f32,
     pub osc_field: [f32; 3],
-    pub osc_sigma: f32,
+    pub antenna_size: f32,
     pub antenna_pos: [f32; 2],
     pub initial_temperature: f32,
     pub final_temperature: f32,
     pub mask_file_name: String,
     pub stats_only: bool,
     pub output_file: String,
-    pub sot_b_dl: f32,
-    pub sot_b_fl: f32,
-    pub sot_current_direction: [f32; 3],
+    pub st_b_dl: f32,
+    pub st_b_fl: f32,
+    pub st_current_direction: [f32; 3],
     pub sample_output_file: String,
     pub samples: Vec<[f32; 3]>,
     pub intralayer: bool,
@@ -164,16 +164,16 @@ fn read_config() -> Config {
     let mut num_arrows: u32 = 5000;
     let mut osc_freq = 0.0;
     let mut osc_field: [f32; 3] = [0.0; 3];
-    let mut osc_sigma: f32 = 25.0;
+    let mut antenna_size: f32 = 25.0;
     let mut antenna_pos: [f32; 2] = [0.5,0.5];
     let mut initial_temperature = 0.0;
     let mut final_temperature = 0.0;
     let mut mask_file_name: String = String::from_str("mask.png").unwrap();
     let mut stats_only: bool = false;
     let mut output_file: String = String::from_str("output.txt").unwrap();
-    let mut sot_b_dl: f32 = 0.0;
-    let mut sot_b_fl: f32 = 0.0;
-    let mut sot_current_direction: [f32; 3] = [1.0, 0.0, 0.0];
+    let mut st_b_dl: f32 = 0.0;
+    let mut st_b_fl: f32 = 0.0;
+    let mut st_current_direction: [f32; 3] = [1.0, 0.0, 0.0];
     let mut sample_output_file: String = String::from_str("samples.txt").unwrap();
     let mut samples: Vec<[f32; 3]> = vec![];
     let mut intralayer: bool = false;
@@ -295,11 +295,11 @@ fn read_config() -> Config {
                         osc_field[i] = value_float * factor;
                     }
                 }
-                "oscillation_size" => {
+                "antenna_size" => {
                     let (number, suffix) = split_num_suffix(value.parse().unwrap());
                     let value_float = number.parse::<f32>().unwrap();
                     let factor = parse_length_units(suffix);
-                    osc_sigma = value_float * factor;
+                    antenna_size = value_float * factor;
                 }
                 "antenna_pos" => {
                     let split_values = value.split(",").collect::<Vec<&str>>();
@@ -317,25 +317,25 @@ fn read_config() -> Config {
                 "output_file" => {
                     output_file = value.parse::<String>().unwrap();
                 }
-                "sot_damping" => {
+                "st_damping" => {
                     let (number, suffix) = split_num_suffix(value.parse().unwrap());
                     let value_float = number.parse::<f32>().unwrap();
                     let factor = parse_field_units(suffix);
-                    sot_b_dl = value_float * factor;
+                    st_b_dl = value_float * factor;
                 }
-                "sot_field" => {
+                "st_field" => {
                     let (number, suffix) = split_num_suffix(value.parse().unwrap());
                     let value_float = number.parse::<f32>().unwrap();
                     let factor = parse_field_units(suffix);
-                    sot_b_fl = value_float * factor;
+                    st_b_fl = value_float * factor;
                 }
-                "sot_current_direction" => {
+                "st_current_direction" => {
                     let split_values = value.split(",").collect::<Vec<&str>>();
                     let mut temp_array: [f32; 3] = [0.0; 3]; // for normalising
                     for i in 0..3 {
                         temp_array[i] = split_values[i].parse::<f32>().unwrap();
                     }
-                    sot_current_direction = norm_vector(temp_array);
+                    st_current_direction = norm_vector(temp_array);
                 }
                 "sample_output_file" => {
                     sample_output_file = value.parse::<String>().unwrap();
@@ -402,16 +402,16 @@ fn read_config() -> Config {
         num_arrows,
         osc_freq,
         osc_field,
-        osc_sigma,
+        antenna_size,
         antenna_pos,
         initial_temperature,
         final_temperature,
         mask_file_name,
         stats_only,
         output_file,
-        sot_b_dl,
-        sot_b_fl,
-        sot_current_direction,
+        st_b_dl,
+        st_b_fl,
+        st_current_direction,
         sample_output_file,
         samples,
         intralayer,

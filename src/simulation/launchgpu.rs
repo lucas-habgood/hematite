@@ -186,15 +186,15 @@ pub fn launch_gpu<R: Runtime>(
                     config().applied_field[0], config().applied_field[1], config().applied_field[2],
                     config().site_magnetic_moment,
                     osc_multiplier,
-                    config().osc_sigma,
+                    config().antenna_size,
                     config().osc_field[0], config().osc_field[1], config().osc_field[2],
                     config().antenna_pos[0], config().antenna_pos[1],
                     step_rng_state,
                     temperature_factor,
-                    config().sot_b_dl, config().sot_b_fl, // SOT damping & field like effective B field
-                    config().sot_current_direction[0],
-                    config().sot_current_direction[1],
-                    config().sot_current_direction[2],
+                    config().st_b_dl, config().st_b_fl, // spin torque damping & field like effective B field
+                    config().st_current_direction[0],
+                    config().st_current_direction[1],
+                    config().st_current_direction[2],
                     stage,
                 );
             }

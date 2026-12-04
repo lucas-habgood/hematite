@@ -134,7 +134,7 @@ pub fn get_thermal_field<F: Float>(
 }
 
 #[cube]
-pub fn get_spin_orbit_field<F: Float>(
+pub fn get_spin_torque_field<F: Float>(
     spin:&Vec3<F>,
     sigma:&Vec3<F>,
     b_damping_like:f32,
