@@ -31,9 +31,10 @@ pub fn rng_state(
     site:u32,
 ) -> u32 {
     let mut state = hash(layer);
-    state ^= hash(uc_x);
-    state ^= hash(uc_y);
-    state ^= hash(site);
+    state ^= hash(uc_x^state);
+    state ^= hash(uc_y^state);
+    state ^= hash(site^state);
+
     state
 }
 
