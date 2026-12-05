@@ -33,7 +33,7 @@ pub struct Config {
     pub output_file: String,
     pub st_b_dl: f32,
     pub st_b_fl: f32,
-    pub st_current_direction: [f32; 3],
+    pub st_polarisation: [f32; 3],
     pub sample_output_file: String,
     pub samples: Vec<[f32; 3]>,
     pub intralayer: bool,
@@ -173,7 +173,7 @@ fn read_config() -> Config {
     let mut output_file: String = String::from_str("output.txt").unwrap();
     let mut st_b_dl: f32 = 0.0;
     let mut st_b_fl: f32 = 0.0;
-    let mut st_current_direction: [f32; 3] = [1.0, 0.0, 0.0];
+    let mut st_polarisation: [f32; 3] = [1.0, 0.0, 0.0];
     let mut sample_output_file: String = String::from_str("samples.txt").unwrap();
     let mut samples: Vec<[f32; 3]> = vec![];
     let mut intralayer: bool = false;
@@ -329,13 +329,13 @@ fn read_config() -> Config {
                     let factor = parse_field_units(suffix);
                     st_b_fl = value_float * factor;
                 }
-                "st_current_direction" => {
+                "st_polarisation" => {
                     let split_values = value.split(",").collect::<Vec<&str>>();
                     let mut temp_array: [f32; 3] = [0.0; 3]; // for normalising
                     for i in 0..3 {
                         temp_array[i] = split_values[i].parse::<f32>().unwrap();
                     }
-                    st_current_direction = norm_vector(temp_array);
+                    st_polarisation = norm_vector(temp_array);
                 }
                 "sample_output_file" => {
                     sample_output_file = value.parse::<String>().unwrap();
@@ -411,7 +411,7 @@ fn read_config() -> Config {
         output_file,
         st_b_dl,
         st_b_fl,
-        st_current_direction,
+        st_polarisation,
         sample_output_file,
         samples,
         intralayer,

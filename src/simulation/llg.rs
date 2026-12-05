@@ -34,8 +34,7 @@ pub fn llg_predict<F: Float>(
     num_interactions:u32,
     site_magnetic_moment:f32,
     b_ext:&Vec3<F>,
-    st_b_dl:f32, st_b_fl:f32,
-    st_sigma:&Vec3<F>,
+    st_b_dl:f32, st_b_fl:f32, st_sigma:&Vec3<F>,
 ) -> (Vec3<F>, Vec3<F>) {
     let dt=F::cast_from(timestep);
     let alpha_f=F::cast_from(alpha);

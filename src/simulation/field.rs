@@ -90,25 +90,11 @@ pub fn get_anisotropy_field<F: Float>(
 
 #[cube]
 pub fn get_external_field<F: Float>(
-    uc_x:u32, uc_y:u32,
-    x_cells: u32, y_cells: u32,
-    osc_multiplier: f32,
-    sigma:f32,
-    antenna_x:f32, antenna_y:f32,
+    antenna_factor:f32,
     oscillation_vector: &Vec3<F>,
     b_const: &Vec3<F>,
 ) -> Vec3<F>{
-    let fract_x = uc_x as f32 / x_cells as f32;
-    let fract_y = uc_y as f32 / y_cells as f32;
-    let fract_dx = antenna_x - fract_x;
-    let fract_dy = antenna_y - fract_y;
-
-    let dx = x_cells as f32 * 5.105f32 * fract_dx;
-    let dy = y_cells as f32 * 8.842f32 * fract_dy;
-
-    let radius_sq = dx * dx + dy * dy;
-    let oscillate = osc_multiplier * (-radius_sq/(2.0f32*sigma*sigma)).exp();
-    let b_osc = vec3_scalar_multiply(F::cast_from(oscillate), oscillation_vector);
+    let b_osc = vec3_scalar_multiply(F::cast_from(antenna_factor), oscillation_vector);
     vec3_add(b_const, &b_osc)
 }
 
@@ -138,7 +124,7 @@ pub fn get_spin_torque_field<F: Float>(
     spin:&Vec3<F>,
     sigma:&Vec3<F>,
     b_damping_like:f32,
-    b_field_like:f32
+    b_field_like:f32,
 ) -> Vec3<F> {
     let b_dl_vec = vec3_scalar_multiply(F::cast_from(b_damping_like), &vec3_cross(spin, sigma));
     let b_fl_vec = vec3_scalar_multiply(F::cast_from(b_field_like), sigma);

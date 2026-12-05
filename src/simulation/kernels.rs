@@ -41,10 +41,19 @@ fn eval_deriv<F: Float>(
         z: F::cast_from(st_sigma_z),
     };
 
+    let fract_x = uc_x as f32 / x_cells as f32;
+    let fract_y = uc_y as f32 / y_cells as f32;
+    let fract_dx = antenna_x - fract_x;
+    let fract_dy = antenna_y - fract_y;
+
+    let dx = x_cells as f32 * 5.105f32 * fract_dx;
+    let dy = y_cells as f32 * 8.842f32 * fract_dy;
+
+    let radius_sq = dx * dx + dy * dy;
+    let antenna_factor = osc_multiplier * (-radius_sq/(2.0f32*antenna_size*antenna_size)).exp();
+
     let b_ext = get_external_field(
-        uc_x, uc_y, x_cells, y_cells,
-        osc_multiplier, antenna_size,
-        antenna_x, antenna_y,
+        antenna_factor,
         &oscillation_vector, &b_applied,
     );
     let b_therm = get_thermal_field(
@@ -61,7 +70,7 @@ fn eval_deriv<F: Float>(
         num_interactions,
         site_magnetic_moment,
         &vec3_add(&b_therm, &b_ext),
-        st_b_dl, st_b_fl, &st_sigma,
+        st_b_dl*antenna_factor, st_b_fl*antenna_factor, &st_sigma,
     );
 
     let spindex = get_array_index(layer, uc_x, uc_y, site, x_cells, y_cells);

@@ -192,9 +192,9 @@ pub fn launch_gpu<R: Runtime>(
                     step_rng_state,
                     temperature_factor,
                     config().st_b_dl, config().st_b_fl, // spin torque damping & field like effective B field
-                    config().st_current_direction[0],
-                    config().st_current_direction[1],
-                    config().st_current_direction[2],
+                    config().st_polarisation[0],
+                    config().st_polarisation[1],
+                    config().st_polarisation[2],
                     stage,
                 );
             }
